@@ -29,6 +29,8 @@ jobs:
           # Godot 4.4.1 only permits SDK overrides with Gradle builds enabled.
           # Use its tested default SDK levels for this non-Gradle export.
           sed -i '/^gradle_build\/min_sdk=/d; /^gradle_build\/target_sdk=/d' "$PROJECT_DIR/export_presets.cfg"
+          # Fix a Godot 4.4 GDScript inference issue in the original source archive.
+          sed -i 's/var p := event.position/var p: Vector2 = event.position/' "$PROJECT_DIR/scripts/main.gd"
           echo "Found Godot project at $PROJECT_DIR"
           ls -la "$PROJECT_DIR"
 
@@ -63,9 +65,15 @@ jobs:
           set -o pipefail
           sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0" "ndk;27.2.12479018"
 
-      - name: Validate project import
+      - name: Validate project import and scripts
         shell: bash
-        run: godot --headless --editor --path "$PROJECT_DIR" --quit
+        run: |
+          set -o pipefail
+          godot --headless --editor --path "$PROJECT_DIR" --quit 2>&1 | tee "$RUNNER_TEMP/godot-import.log"
+          if grep -E "SCRIPT ERROR:|Parse Error:|Failed to load script" "$RUNNER_TEMP/godot-import.log"; then
+            echo "Godot reported script errors during project import."
+            exit 1
+          fi
 
       - name: Configure Godot Android export paths
         shell: bash

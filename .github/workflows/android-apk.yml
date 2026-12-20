@@ -26,9 +26,8 @@ jobs:
           test -n "$PROJECT_FILE"
           PROJECT_DIR="$(dirname "$PROJECT_FILE")"
           echo "PROJECT_DIR=$PROJECT_DIR" >> "$GITHUB_ENV"
-          # Godot 4.4.1 only permits SDK overrides with Gradle builds enabled.
-          # Use its tested default SDK levels for this non-Gradle export.
-          sed -i '/^gradle_build\/min_sdk=/d; /^gradle_build\/target_sdk=/d' "$PROJECT_DIR/export_presets.cfg"
+          # SDK overrides require Gradle export; enable it and use the stable API 34 target.
+          sed -i 's/^gradle_build\/use_gradle_build=false$/gradle_build\/use_gradle_build=true/; s/^gradle_build\/target_sdk="35"$/gradle_build\/target_sdk="34"/' "$PROJECT_DIR/export_presets.cfg"
           # Fix a Godot 4.4 GDScript inference issue in the original source archive.
           sed -i 's/var p := event.position/var p: Vector2 = event.position/' "$PROJECT_DIR/scripts/main.gd"
           echo "Found Godot project at $PROJECT_DIR"

@@ -26,6 +26,9 @@ jobs:
           test -n "$PROJECT_FILE"
           PROJECT_DIR="$(dirname "$PROJECT_FILE")"
           echo "PROJECT_DIR=$PROJECT_DIR" >> "$GITHUB_ENV"
+          # Godot 4.4.1 only permits SDK overrides with Gradle builds enabled.
+          # Use its tested default SDK levels for this non-Gradle export.
+          sed -i '/^gradle_build\/min_sdk=/d; /^gradle_build\/target_sdk=/d' "$PROJECT_DIR/export_presets.cfg"
           echo "Found Godot project at $PROJECT_DIR"
           ls -la "$PROJECT_DIR"
 

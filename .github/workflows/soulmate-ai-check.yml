@@ -1,0 +1,33 @@
+name: Soulmate AI checks
+
+on:
+  pull_request:
+    paths:
+      - "soulmate-ai/**"
+      - ".github/workflows/soulmate-ai-check.yml"
+  push:
+    branches: [main, soulmate-ai-foundation]
+    paths:
+      - "soulmate-ai/**"
+      - ".github/workflows/soulmate-ai-check.yml"
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check JavaScript syntax
+        run: node --check soulmate-ai/app.js
+      - name: Validate manifest JSON
+        run: node -e "JSON.parse(require('fs').readFileSync('soulmate-ai/manifest.webmanifest','utf8'))"
+      - name: Check required app files
+        run: |
+          test -s soulmate-ai/index.html
+          test -s soulmate-ai/styles.css
+          test -s soulmate-ai/app.js
+          test -s soulmate-ai/sw.js
+          grep -q 'id="chatForm"' soulmate-ai/index.html
+          grep -q "serviceWorker" soulmate-ai/app.js

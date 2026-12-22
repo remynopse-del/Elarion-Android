@@ -1,0 +1,11 @@
+{
+  "name": "Soulmate AI",
+  "short_name": "Soulmate",
+  "description": "A private, customizable AI companion space.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#101018",
+  "theme_color": "#101018",
+  "icons": []
+}

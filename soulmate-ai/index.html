@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#101018">
+  <meta name="description" content="A private, customizable AI companion you control.">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./styles.css">
+  <title>Soulmate AI</title>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand"><div class="brand-mark">✦</div><div><strong>Soulmate</strong><small>your private companion space</small></div></div>
+      <button class="new-chat" id="newChat">＋ New conversation</button>
+      <div class="side-label">YOUR COMPANIONS</div>
+      <div id="characterList" class="character-list"></div>
+      <button class="side-action" id="addCharacter">＋ Create a companion</button>
+      <div class="side-label recent-label">RECENT CHATS</div>
+      <div id="chatList" class="chat-list"></div>
+      <div class="sidebar-bottom">
+        <button class="side-action" id="openSettings">⚙ Settings & model</button>
+        <div class="privacy-note"><span class="online-dot"></span> Stored on this device</div>
+      </div>
+    </aside>
+    <main class="main">
+      <header class="topbar">
+        <button class="icon-btn mobile-menu" id="menuBtn" aria-label="Open menu">☰</button>
+        <div class="active-persona"><div class="avatar small" id="topAvatar">✧</div><div><strong id="topName">Astra</strong><small id="topStatus">Your companion</small></div></div>
+        <div class="top-actions"><button class="icon-btn" id="exportBtn" title="Export companion">⇧</button><button class="icon-btn" id="voiceBtn" title="Read latest reply aloud">◖))</button></div>
+      </header>
+      <section class="conversation" id="conversation">
+        <div class="welcome" id="welcome">
+          <div class="welcome-orbit"><span>✦</span></div>
+          <p class="eyebrow">A SPACE THAT'S YOURS</p>
+          <h1>Meet <span id="welcomeName">Astra</span>.</h1>
+          <p class="welcome-copy">A companion shaped by your imagination. Start talking, create someone new, or adjust the personality until it feels right.</p>
+          <div class="suggestions"><button class="suggestion">Tell me about yourself.</button><button class="suggestion">Let's go on an adventure.</button><button class="suggestion">Help me unwind today.</button></div>
+        </div>
+        <div class="messages" id="messages" aria-live="polite"></div>
+      </section>
+      <div class="composer-wrap">
+        <div class="mode-row"><span class="mode-indicator" id="modeIndicator">COMPANION CHAT</span><label class="toggle-label"><input type="checkbox" id="roleplayToggle"><span class="toggle"></span> Roleplay mode</label></div>
+        <form id="chatForm" class="composer">
+          <button type="button" class="attach-btn" id="memoryBtn" title="Add a memory note">＋</button>
+          <textarea id="messageInput" rows="1" placeholder="Message your companion…" autocomplete="off"></textarea>
+          <button type="button" class="mic-btn" id="micBtn" title="Speak your message">♩</button>
+          <button class="send-btn" type="submit" aria-label="Send message">↑</button>
+        </form>
+        <p class="fine-print" id="connectionHint">Demo replies are active. Connect a model in Settings for generated conversations.</p>
+      </div>
+    </main>
+  </div>
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head"><div><p class="eyebrow">MAKE IT YOURS</p><h2 id="modalTitle">Create companion</h2></div><button class="icon-btn" id="closeModal">×</button></div>
+      <form id="characterForm">
+        <input type="hidden" id="characterId">
+        <label>Character name<input id="characterName" maxlength="32" required placeholder="e.g. Astra"></label>
+        <label>Short description<input id="characterTagline" maxlength="90" placeholder="A curious explorer with a gentle sense of humour"></label>
+        <div class="form-grid"><label>Avatar symbol<input id="characterAvatar" maxlength="3" value="✦"></label><label>Personality<select id="characterTone"><option>Warm and thoughtful</option><option>Playful and witty</option><option>Calm and supportive</option><option>Mysterious and poetic</option><option>Bold and adventurous</option><option>Custom</option></select></label></div>
+        <label>Personality & behaviour<textarea id="characterPersonality" rows="4" placeholder="Describe how they speak, what they care about, and how they behave."></textarea></label>
+        <label>Background / backstory<textarea id="characterBackstory" rows="3" placeholder="Where are they from? What makes them who they are?"></textarea></label>
+        <div class="modal-actions"><button type="button" class="secondary-btn" id="cancelCharacter">Cancel</button><button class="primary-btn" type="submit">Save companion</button></div>
+      </form>
+    </section>
+  </div>
+  <div class="modal-backdrop" id="settingsBackdrop" hidden>
+    <section class="modal settings-modal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+      <div class="modal-head"><div><p class="eyebrow">CONNECTION & PRIVACY</p><h2 id="settingsTitle">Settings</h2></div><button class="icon-btn" id="closeSettings">×</button></div>
+      <div class="settings-content">
+        <div class="settings-card"><h3>AI model connection</h3><p>Connect an OpenAI-compatible endpoint, such as a local Ollama server or another provider. Your key is kept in this browser only.</p>
+          <label>API base URL<input id="apiBase" placeholder="http://localhost:11434/v1"></label>
+          <label>Model name<input id="apiModel" placeholder="e.g. llama3.1"></label>
+          <label>API key (optional)<input id="apiKey" type="password" placeholder="Leave blank for local models"></label>
+          <button class="primary-btn full" id="saveModel">Save model settings</button>
+          <p class="small-note">A local model server must allow browser requests (CORS). Never paste a secret key into a shared device.</p>
+        </div>
+        <div class="settings-card"><h3>Memory</h3><p>Memory notes are stored locally and added to your companion's context when chatting.</p><textarea id="memoryNotes" rows="4" placeholder="Things you want your companion to remember…"></textarea><button class="secondary-btn full" id="saveMemory">Save memory notes</button></div>
+        <div class="settings-card"><h3>Your data</h3><p>Conversations and companion cards stay in this browser's local storage. Export backups regularly. Clearing browser data may erase them.</p><div class="button-row"><button class="secondary-btn" id="backupBtn">Export all data</button><button class="danger-btn" id="clearBtn">Clear local data</button></div></div>
+      </div>
+    </section>
+  </div>
+  <input type="file" id="importFile" accept=".json,application/json" hidden>
+  <script src="./app.js"></script>
+</body>
+</html>

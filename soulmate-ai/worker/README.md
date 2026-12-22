@@ -1,22 +1,20 @@
 # Secure model gateway (Cloudflare Worker)
 
-This optional gateway keeps your OpenRouter API key on the server instead of in browser local storage. Cloudflare Workers has a free plan with request limits; provider free-model limits also apply.
+This optional gateway keeps your OpenRouter API key on the server instead of in browser local storage. Cloudflare Workers has a free plan with daily request and CPU limits; OpenRouter free models also have provider-side rate limits.
 
 ## Deploy
 
-1. Create a free Cloudflare account and install Wrangler: `npm install -g wrangler`.
-2. From this folder, run `wrangler login`.
-3. Set the allowed app origin (exact origin only):
-   `wrangler secret put ALLOWED_ORIGIN` is not used for non-secret values; instead set it in `wrangler.toml` under `[vars]`, or with `wrangler secret` only if you intentionally want it hidden.
-4. Set your OpenRouter key: `wrangler secret put OPENROUTER_API_KEY`.
+1. Create a Cloudflare account and install Wrangler: `npm install -g wrangler`.
+2. From this directory, run `wrangler login`.
+3. Edit `wrangler.toml` and set `ALLOWED_ORIGIN` to the exact hosted app origin, for example `https://remynopse-del.github.io`. Also set `APP_ORIGIN` to that origin.
+4. Set the provider key as a secret: `wrangler secret put OPENROUTER_API_KEY`.
 5. Deploy: `wrangler deploy`.
-6. In Soulmate AI Settings, use the deployed Worker URL with `/v1` omitted, and model `openrouter/free`. The app adds `/chat/completions`.
+6. In Soulmate AI Settings, set the API base URL to the deployed Worker URL (for example `https://soulmate-ai-gateway.YOUR-SUBDOMAIN.workers.dev`), leave API key blank, and use model `openrouter/free`.
 
-For this Worker, add `ALLOWED_ORIGIN = "https://YOUR-USERNAME.github.io"` and `APP_ORIGIN` under `[vars]` before deploying. Do not use `*` for the allowed origin.
+## Security notes
 
-## Important
-
-- OpenRouter free models are rate-limited and availability changes. They are not an unlimited guaranteed service.
-- Never commit API keys to Git.
-- This is a minimal proxy. For a public multi-user deployment, add per-user authentication and durable rate limiting before inviting other users.
-- If you want fully local inference, use Ollama directly on a trusted network; do not expose its unauthenticated local API to the public internet.
+- The Worker accepts only the exact origin(s) listed in `ALLOWED_ORIGIN`; never use `*`.
+- The provider key is a Worker secret and is not sent to the browser.
+- Free-model limits and availability can change. This does not guarantee unlimited free inference.
+- This is a minimal single-app proxy. For a public multi-user launch, add authentication, abuse protection and durable per-user rate limiting.
+- Do not expose a local Ollama endpoint to the public internet without authentication.

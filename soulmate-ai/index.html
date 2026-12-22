@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0d15"><meta name="description" content="A private space for your AI companions and stories.">
+<link rel="manifest" href="./manifest.webmanifest"><link rel="stylesheet" href="./styles.css"><title>Soulmate AI — Your companion space</title>
+</head>
+<body>
+<div class="app-shell">
+<aside class="sidebar" id="sidebar">
+  <div class="brand"><div class="brand-mark">✦</div><div><strong>Soulmate</strong><small>YOUR WORLD, YOUR CHARACTERS</small></div></div>
+  <button class="new-chat" id="newChat"><span>＋</span> New conversation</button>
+  <div class="side-label">YOUR SPACE</div>
+  <div class="nav-stack">
+    <button class="nav-item active" id="navChats"><span>▤</span> Chats <span class="nav-count" id="chatCount">0</span></button>
+    <button class="nav-item" id="navCompanions"><span>✧</span> My companions</button>
+    <button class="nav-item" id="navDiscover"><span>⌕</span> Discover</button>
+  </div>
+  <div class="side-label companion-label">YOUR COMPANIONS <button id="addCharacter" class="mini-add" title="Create companion">＋</button></div>
+  <div id="characterList" class="character-list"></div>
+  <button class="side-action" id="newGroupChat">＋ Start a group chat</button>
+  <div class="side-label recent-label">RECENT CONVERSATIONS</div><div id="chatList" class="chat-list"></div>
+  <div class="sidebar-bottom"><button class="side-action" id="openSettings">⚙ Settings & model</button><div class="privacy-note"><span class="online-dot"></span> Your data stays on this device</div></div>
+</aside>
+<main class="main">
+<header class="topbar">
+  <button class="icon-btn mobile-menu" id="menuBtn" aria-label="Open menu">☰</button>
+  <div class="active-persona"><div class="avatar small" id="topAvatar">✦</div><div><strong id="topName">Astra</strong><small id="topStatus">Your companion</small></div></div>
+  <div class="top-actions"><button class="icon-btn" id="editCharacter" title="Edit companion">✎</button><button class="icon-btn" id="exportBtn" title="Export companion">⇧</button><button class="icon-btn" id="voiceBtn" title="Read latest reply aloud">◖))</button></div>
+</header>
+<section class="conversation" id="conversation">
+  <div class="welcome" id="welcome">
+    <div class="welcome-hero">
+      <div class="hero-glow"></div><div class="hero-avatar" id="heroAvatar">✦</div>
+      <div class="hero-copy"><p class="eyebrow">YOUR COMPANION SPACE</p><h1>Somewhere to <em>belong.</em></h1><p>Meet your characters, pick up a story, or create someone entirely new. Your conversations are yours to shape.</p>
+      <div class="hero-actions"><button class="primary-btn" id="heroStart">Start chatting <span>→</span></button><button class="secondary-btn" id="heroCreate">Create a character</button></div></div>
+    </div>
+    <div class="section-heading"><div><p class="eyebrow">READY WHEN YOU ARE</p><h2>Your companions</h2></div><button class="text-action" id="seeAll">See all →</button></div>
+    <div class="companion-grid" id="companionGrid"></div>
+    <div class="section-heading prompt-heading"><div><p class="eyebrow">A LITTLE INSPIRATION</p><h2>Start with a feeling</h2></div></div>
+    <div class="prompt-grid"><button class="prompt-card suggestion"><span>☾</span><b>Late-night thoughts</b><small>Talk about whatever is on your mind.</small></button><button class="prompt-card suggestion"><span>✧</span><b>Enter another world</b><small>Begin an unfolding story together.</small></button><button class="prompt-card suggestion"><span>♡</span><b>A little encouragement</b><small>Take a breath and reset your day.</small></button></div>
+  </div>
+  <div class="messages" id="messages" aria-live="polite"></div>
+</section>
+<div class="composer-wrap"><div class="mode-row"><span class="mode-indicator" id="modeIndicator">COMPANION CHAT</span><label class="toggle-label"><input type="checkbox" id="roleplayToggle"><span class="toggle"></span> Roleplay mode</label></div>
+<form id="chatForm" class="composer"><button type="button" class="attach-btn" id="memoryBtn" title="Memory notes">＋</button><textarea id="messageInput" rows="1" placeholder="Write something to your companion…" autocomplete="off"></textarea><button type="button" class="mic-btn" id="micBtn" title="Speak your message">♩</button><button class="send-btn" type="submit" aria-label="Send message">↑</button></form>
+<p class="fine-print" id="connectionHint">Demo replies are active. Connect a model in Settings for generated conversations.</p></div>
+</main>
+</div>
+<div class="modal-backdrop" id="modalBackdrop" hidden><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-head"><div><p class="eyebrow">MAKE IT YOURS</p><h2 id="modalTitle">Create companion</h2></div><button class="icon-btn" id="closeModal">×</button></div>
+<form id="characterForm"><input type="hidden" id="characterId"><label>Character name<input id="characterName" maxlength="32" required placeholder="e.g. Astra"></label><label>Short description<input id="characterTagline" maxlength="90" placeholder="A curious explorer with a gentle sense of humour"></label>
+<div class="form-grid"><label>Avatar symbol<input id="characterAvatar" maxlength="3" value="✦"></label><label>Personality<select id="characterTone"><option>Warm and thoughtful</option><option>Playful and witty</option><option>Calm and supportive</option><option>Mysterious and poetic</option><option>Bold and adventurous</option><option>Custom</option></select></label></div>
+<label>Personality & behaviour<textarea id="characterPersonality" rows="4" placeholder="How do they speak? What do they care about?"></textarea></label><label>Background / backstory<textarea id="characterBackstory" rows="3" placeholder="Where are they from? What makes them who they are?"></textarea></label>
+<div class="modal-actions"><button type="button" class="secondary-btn" id="cancelCharacter">Cancel</button><button class="primary-btn" type="submit">Save companion</button></div></form></section></div>
+<div class="modal-backdrop" id="settingsBackdrop" hidden><section class="modal settings-modal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle"><div class="modal-head"><div><p class="eyebrow">CONNECTION & PRIVACY</p><h2 id="settingsTitle">Settings</h2></div><button class="icon-btn" id="closeSettings">×</button></div>
+<div class="settings-content"><div class="settings-card"><h3>AI model connection</h3><p>Connect a local model or an OpenAI-compatible provider. Local models keep inference on your own hardware.</p><label>Connection preset<select id="modelPreset"><option value="">Custom endpoint</option><option value="ollama">Ollama (local)</option><option value="openrouter">OpenRouter free models</option></select></label><label>API base URL<input id="apiBase" placeholder="http://localhost:11434/v1"></label><label>Model name<input id="apiModel" placeholder="e.g. llama3.1"></label><label>API key (optional)<input id="apiKey" type="password" placeholder="Stored in this browser only"></label><button class="primary-btn full" id="saveModel">Save model settings</button><p class="small-note">OpenRouter's free models have usage limits and require your own account/key. Never share a key on a public or shared device. For a public hosted app, use the secure Worker gateway documented in the project.</p></div>
+<div class="settings-card"><h3>Memory notes</h3><p>Notes you save are added to this companion's context when chatting.</p><textarea id="memoryNotes" rows="4" placeholder="Things you want your companion to remember…"></textarea><button class="secondary-btn full" id="saveMemory">Save memory notes</button></div>
+<div class="settings-card"><h3>Your data</h3><p>Conversations and character cards are stored locally. Export backups regularly.</p><div class="button-row"><button class="secondary-btn" id="backupBtn">Export all data</button><button class="danger-btn" id="clearBtn">Clear local data</button></div></div></div></section></div>
+<input type="file" id="importFile" accept=".json,application/json" hidden><script src="./app.js"></script>
+</body></html>

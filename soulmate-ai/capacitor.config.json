@@ -1,0 +1,6 @@
+{
+  "appId": "com.remynopse.soulmateai",
+  "appName": "Soulmate AI",
+  "webDir": "www",
+  "bundledWebRuntime": false
+}

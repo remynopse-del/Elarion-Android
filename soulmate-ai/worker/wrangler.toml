@@ -1,0 +1,8 @@
+name = "soulmate-ai-gateway"
+main = "src/index.js"
+compatibility_date = "2026-12-22"
+
+[vars]
+MODEL = "openrouter/free"
+# Set ALLOWED_ORIGIN to the exact hosted app origin, e.g. https://remynopse-del.github.io
+# Set APP_ORIGIN to the same origin for provider metadata.

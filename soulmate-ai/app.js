@@ -11,7 +11,7 @@ function character(){return state.characters.find(c=>c.id===activeCharacter)||st
 function chats(){return state.chats.filter(c=>c.characterId===activeCharacter||(c.characterIds||[]).includes(activeCharacter)).sort((a,b)=>b.updated-a.updated)}
 function currentChat(){return state.chats.find(c=>c.id===activeChat)}
 function escapeHTML(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function render(){const c=character();$('topName').textContent=c.name;$('topAvatar').textContent=c.avatar||'✦';$('topStatus').textContent=c.tagline||c.tone;$('welcomeName').textContent=c.name;if($('heroAvatar'))$('heroAvatar').textContent=c.avatar||'✦';
+function render(){const c=character();$('topName').textContent=c.name;$('topAvatar').textContent=c.avatar||'✦';$('topStatus').textContent=c.tagline||c.tone;if($('heroAvatar'))$('heroAvatar').textContent=c.avatar||'✦';
 $('characterList').innerHTML=state.characters.map(x=>'<button class="character-item '+(x.id===activeCharacter?'active':'')+'" data-character="'+x.id+'"><span class="avatar">'+escapeHTML(x.avatar||'✦')+'</span><span>'+escapeHTML(x.name)+'</span></button>').join('');
 $('companionGrid').innerHTML=state.characters.map(x=>'<button class="companion-card" data-card-character="'+x.id+'"><span class="companion-card-top"><span class="avatar">'+escapeHTML(x.avatar||'✦')+'</span><span><strong>'+escapeHTML(x.name)+'</strong><small>'+escapeHTML(x.tagline||x.tone||'Your AI companion')+'</small></span></span><span class="card-open">Open conversation →</span></button>').join('');
 $('chatCount').textContent=state.chats.length;
